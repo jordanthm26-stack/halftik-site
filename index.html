@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halftik — Know where your time goes</title>
-<meta name="description" content="Halftik: a checklist that clears itself and a quick check-in every 30 minutes. iPhone and Mac.">
+<meta name="description" content="Halftik: a checklist that clears itself and a quick check-in every 30 minutes. On the App Store for iPhone and Mac.">
 <meta property="og:title" content="Halftik">
-<meta property="og:description" content="A checklist that clears itself and a quick check-in every 30 minutes.">
+<meta property="og:description" content="A checklist that clears itself and a quick check-in every 30 minutes. iPhone and Mac.">
 <meta property="og:image" content="img/logo.png">
+<meta name="apple-itunes-app" content="app-id=6841385894">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,28 +16,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F5F1; --surface:#FFFFFF; --ink:#141A26; --muted:#5D6472; --line:#E3E1DA;
-  --graphite:#1F2738; --gold:#B0822E; --gold-soft:#F3EBDC;
+  --bg:#F7F7F8; --surface:#FFFFFF; --ink:#12151C; --muted:#5E6470; --line:#E4E5E9;
+  --graphite:#1C2230; --soft:#EEEFF2; --accent:#12151C; --ok:#2FB463;
+  --shadow:0 30px 60px -24px rgba(18,21,28,.35);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0D1017; --surface:#161B26; --ink:#F2F1EC; --muted:#9AA1AE; --line:#262C3A;
-    --graphite:#E9E6DD; --gold:#C99A45; --gold-soft:#2A2418;
+    --bg:#0C0E13; --surface:#151922; --ink:#F2F3F5; --muted:#9AA0AC; --line:#252A35;
+    --graphite:#EDEEF1; --soft:#1C212C; --accent:#F2F3F5;
+    --shadow:0 30px 60px -24px rgba(0,0,0,.7);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D1017; --surface:#161B26; --ink:#F2F1EC; --muted:#9AA1AE; --line:#262C3A;
-  --graphite:#E9E6DD; --gold:#C99A45; --gold-soft:#2A2418;
+  --bg:#0C0E13; --surface:#151922; --ink:#F2F3F5; --muted:#9AA0AC; --line:#252A35;
+  --graphite:#EDEEF1; --soft:#1C212C; --accent:#F2F3F5;
+  --shadow:0 30px 60px -24px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
+img{display:block;max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 @media (max-width:600px){.wrap{padding:0 16px}}
 
 /* Nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none}
 .brand img{width:32px;height:32px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -45,73 +50,131 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .seg button{border:0;background:none;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}
 .seg button.on{background:var(--graphite);color:var(--bg)}
 .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:36px;height:36px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
+.nav-get{text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--graphite);color:var(--bg)}
+@media (max-width:640px){.nav-get{display:none}}
+
+/* App Store badge */
+.store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#000;color:#fff;border-radius:14px;padding:10px 20px 10px 16px;border:1px solid #2b2b2b;transition:transform .2s ease, box-shadow .2s ease}
+.store:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.store svg{width:26px;height:26px;flex:none}
+.store span{display:flex;flex-direction:column;line-height:1.1}
+.store small{font-size:11px;font-weight:500;opacity:.85}
+.store b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+:root[data-theme="dark"] .store{border-color:#3a3a3a}
 
 /* Hero */
-.hero{padding-top:88px;padding-bottom:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero{padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.eyebrow i{width:8px;height:8px;border-radius:99px;background:var(--ok);box-shadow:0 0 0 0 rgba(47,180,99,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,180,99,.55)}70%{box-shadow:0 0 0 8px rgba(47,180,99,0)}100%{box-shadow:0 0 0 0 rgba(47,180,99,0)}}
 h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:20px 0 20px}
-h1 em{font-style:normal;color:var(--gold)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ink),var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:19px;color:var(--muted);max-width:520px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:14px}
-.btn.primary{background:var(--graphite);color:var(--bg)}
 .btn.ghost{border:1px solid var(--line);background:var(--surface)}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-.phones{position:relative;height:560px}
-.phone{position:absolute;width:260px;border-radius:40px;border:8px solid #10131A;box-shadow:0 30px 60px -20px rgba(20,26,38,.35);overflow:hidden;background:#000}
-.phone img{display:block;width:100%}
-.phone.a{right:150px;top:30px;transform:rotate(-4deg)}
-.phone.b{right:0;top:0;transform:rotate(4deg)}
+.phones{position:relative;height:580px}
+.phone{position:absolute;width:260px;border-radius:42px;border:8px solid #0E1117;box-shadow:var(--shadow);overflow:hidden;background:#000}
+.phone img{width:100%}
+.phone.a{right:150px;top:40px;--r:-5deg}
+.phone.b{right:0;top:0;--r:4deg}
+.phone{transform:rotate(var(--r))}
+/* Notification banner (animated) */
+.banner{position:absolute;z-index:3;left:50%;top:14px;width:min(340px,92%);transform:translate(-50%,-140%);opacity:0;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.45);font-size:14px;line-height:1.3}
+.banner img{width:38px;height:38px;border-radius:9px;flex:none}
+.banner b{display:block;font-size:14px}
+.banner span{color:var(--muted)}
+.banner em{font-style:normal;margin-left:auto;align-self:flex-start;font-size:12px;color:var(--muted)}
+.phones .banner{animation:drop 7s cubic-bezier(.2,.8,.2,1) 1.2s infinite}
+@keyframes drop{0%{transform:translate(-50%,-140%);opacity:0}8%,62%{transform:translate(-50%,0);opacity:1}72%,100%{transform:translate(-50%,-140%);opacity:0}}
 @media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:56px;gap:32px}
-  .phones{height:470px;max-width:420px;margin:0 auto;width:100%}
+  .hero{grid-template-columns:1fr;padding-top:52px;gap:28px}
+  .phones{height:480px;max-width:420px;margin:0 auto;width:100%}
   .phone{width:210px}.phone.a{left:0;right:auto}.phone.b{right:0}
 }
-@media (max-width:420px){.phones{height:400px}.phone{width:175px}}
+@media (max-width:420px){.phones{height:410px}.phone{width:176px;border-radius:34px;border-width:6px}}
 
 /* Sections */
-section{padding:88px 0}
-.kicker{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 16px;font-weight:800}
+section{padding:96px 0}
+.kicker{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 16px;font-weight:800}
 .sub{color:var(--muted);font-size:18px;max-width:620px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 @media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
-.card .ic{width:44px;height:44px;border-radius:12px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center;margin-bottom:18px}
 .card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
 .card p{color:var(--muted)}
 
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .split.rev .media{order:-1}
-@media (max-width:860px){.split{grid-template-columns:1fr}.split.rev .media{order:0}}
-.media{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;justify-content:center}
-.media img{max-width:100%;max-height:520px;border-radius:24px;display:block}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}.split.rev .media{order:0}}
+.media{position:relative;display:flex;justify-content:center}
+.shot{width:300px;max-width:78%;border-radius:44px;border:8px solid #0E1117;overflow:hidden;box-shadow:var(--shadow);background:#000}
 ul.ticks{list-style:none;margin-top:24px;display:grid;gap:12px}
 ul.ticks li{display:flex;gap:12px;align-items:flex-start}
-ul.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:999px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+ul.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:999px;background:var(--graphite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+:root[data-theme="dark"] ul.ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%230C0E13' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%230C0E13' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 
+/* Notification stack */
+.stack{display:grid;gap:10px;margin-top:28px;max-width:400px}
+.stack .banner{position:relative;left:auto;top:auto;width:100%;transform:translateY(24px) scale(.97);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease}
+.stack.in .banner{transform:none;opacity:1}
+.stack.in .banner:nth-child(2){transition-delay:.35s}
+.stack.in .banner:nth-child(3){transition-delay:.7s}
+
+/* Mac */
+.mac{margin-top:48px;position:relative}
+.laptop{max-width:920px;margin:0 auto}
+.screen{position:relative;border-radius:18px 18px 6px 6px;border:10px solid #0E1117;border-bottom-width:14px;background:#000;box-shadow:var(--shadow);overflow:hidden;aspect-ratio:16/10}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.screen img.dark{opacity:0}
+.mac.night .screen img.dark{opacity:1}
+.base{height:16px;margin:0 -6%;background:linear-gradient(#cfd2d8,#9fa4ad);border-radius:0 0 18px 18px;position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:16%;height:7px;background:rgba(0,0,0,.18);border-radius:0 0 10px 10px}
 .platforms{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.mac-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 
 /* Price */
 .price{background:var(--graphite);color:var(--bg);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.price .kicker{color:color-mix(in srgb,var(--bg) 60%,transparent)}
 .price .sub{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.price .amount{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.price .amount{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:22px}
 .price .amount small{font-size:18px;font-weight:600;opacity:.7;letter-spacing:0}
-.price .btn{background:var(--gold);color:#fff;margin-top:22px}
+.price .store{background:var(--bg);color:var(--ink);border-color:transparent}
 @media (max-width:860px){.price{grid-template-columns:1fr;padding:36px 24px}}
 
 /* FAQ */
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:10px;max-width:720px}
 
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
-footer a{text-decoration:none;margin-left:18px}
-footer a:first-child{margin-left:0}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+/* Scroll animations */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.grid3 .reveal:nth-child(2){transition-delay:.12s}
+.grid3 .reveal:nth-child(3){transition-delay:.24s}
+.hero .phone{opacity:0;transform:translateY(40px) rotate(var(--r));transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero.ready .phone{opacity:1;transform:translateY(var(--py,0px)) rotate(var(--r))}
+.hero.ready .phone.a{transition-delay:.15s}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero .phone,.stack .banner{opacity:1!important;transform:none!important}
+  .phone{transform:rotate(var(--r))!important}
+  .phones .banner{opacity:1;transform:translate(-50%,0)}
+}
 </style>
 </head>
 <body>
@@ -119,6 +182,7 @@ footer a:first-child{margin-left:0}
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo.png" alt="">Halftik</a>
     <div class="nav-right">
+      <a class="nav-get" href="https://apps.apple.com/app/halftik/id6841385894" data-i="get">Get the app</a>
       <div class="seg" role="group" aria-label="Language">
         <button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="es">ES</button>
       </div>
@@ -130,39 +194,45 @@ footer a:first-child{margin-left:0}
 </nav>
 
 <header class="wrap hero">
-  <div>
-    <span class="eyebrow" data-i="eyebrow">iPhone · Mac · Widgets</span>
+  <div class="reveal">
+    <span class="eyebrow"><i></i><span data-i="eyebrow">Now on the App Store · iPhone &amp; Mac</span></span>
     <h1 data-i="h1" data-html>Know exactly where your <em>time</em> goes.</h1>
     <p class="lead" data-i="lead">Halftik is a checklist that clears itself and a quick check-in every 30 minutes. A few seconds at a time, you see your real day — and you take it back.</p>
     <div class="cta">
-      <a class="btn primary" href="#pricing" data-i="cta1">Try free for 7 days</a>
+      <a class="store" href="https://apps.apple.com/app/halftik/id6841385894" aria-label="Download on the App Store">
+        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><small data-i="dl">Download on the</small><b>App Store</b></span>
+      </a>
       <a class="btn ghost" href="#features" data-i="cta2">See how it works</a>
     </div>
-    <p class="note" data-i="note">No credit card. Then 0,99 € once — yours for life.</p>
+    <p class="note" data-i="note">Free for 7 days, no card. Then 0,99 € once — yours for life.</p>
   </div>
   <div class="phones" aria-hidden="true">
-    <div class="phone a"><img src="img/tasks-light.png" alt=""></div>
-    <div class="phone b"><img src="img/reports-dark.png" alt=""></div>
+    <div class="banner"><img src="img/logo.png" alt=""><div><b data-i="nt">Report 10:30 – 11:00</b><span data-i="nb">How did the last 30 min go?</span></div><em data-i="now">now</em></div>
+    <div class="phone a" data-speed="0.06"><img data-shot="tasks" alt=""></div>
+    <div class="phone b" data-speed="-0.04"><img data-shot="reports" alt=""></div>
   </div>
 </header>
 
 <section id="features">
   <div class="wrap">
-    <span class="kicker" data-i="k1">How it works</span>
-    <h2 data-i="h2a">Simple by design. Honest by default.</h2>
-    <p class="sub" data-i="sub1">Three ideas, nothing more. Halftik stays out of your way and keeps you on track.</p>
+    <div class="reveal">
+      <span class="kicker" data-i="k1">How it works</span>
+      <h2 data-i="h2a">Simple by design. Honest by default.</h2>
+      <p class="sub" data-i="sub1">Three ideas, nothing more. Halftik stays out of your way and keeps you on track.</p>
+    </div>
     <div class="grid3">
-      <div class="card">
+      <div class="card reveal">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7l2 2 4-4M14 7h6M4 17l2 2 4-4M14 17h6"/></svg></div>
         <h3 data-i="f1t">A checklist that clears itself</h3>
         <p data-i="f1p">Tap a task to check it off. It disappears 30 minutes later, so your list only shows what's left.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3 data-i="f2t">A check-in every 30 minutes</h3>
         <p data-i="f2p">A gentle notification asks what you did. Pick an activity or write a line — every 20, 30 or 60 minutes.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div>
         <h3 data-i="f3t">Your day, at a glance</h3>
         <p data-i="f3p">Reports, history and a daily summary show where your hours really went — and whether you're improving.</p>
@@ -171,42 +241,76 @@ footer a:first-child{margin-left:0}
   </div>
 </section>
 
-<section>
+<section id="notifications">
   <div class="wrap split">
-    <div>
-      <span class="kicker" data-i="k2">Widgets</span>
-      <h2 data-i="h2b">Your next check-in, right on your home screen.</h2>
-      <p class="sub" data-i="sub2">Small and medium widgets show a live countdown to your next report and the tasks left to do.</p>
-      <ul class="ticks">
-        <li data-i="w1">Live countdown to the next check-in</li>
-        <li data-i="w2">Your remaining tasks, always visible</li>
-        <li data-i="w3">Lock screen widgets on iPhone</li>
-      </ul>
+    <div class="reveal">
+      <span class="kicker" data-i="k5">Notifications</span>
+      <h2 data-i="h2f">A gentle nudge, right on time.</h2>
+      <p class="sub" data-i="sub5">At the end of each slot, Halftik asks how it went. Tap the notification, log it in a second, and get back to your day.</p>
+      <div class="stack" id="stack">
+        <div class="banner"><img src="img/logo.png" alt=""><div><b data-i="s1t">Report 9:30 – 10:00</b><span data-i="nb">How did the last 30 min go?</span></div><em>9:59</em></div>
+        <div class="banner"><img src="img/logo.png" alt=""><div><b data-i="s2t">Report 10:00 – 10:30</b><span data-i="nb">How did the last 30 min go?</span></div><em>10:29</em></div>
+        <div class="banner"><img src="img/logo.png" alt=""><div><b data-i="nt">Report 10:30 – 11:00</b><span data-i="nb">How did the last 30 min go?</span></div><em data-i="now">now</em></div>
+      </div>
     </div>
-    <div class="media"><img src="img/widgets.png" alt="Halftik widgets on the iPhone home screen" loading="lazy"></div>
+    <div class="media reveal"><div class="shot"><img data-shot="notification" alt="Halftik notification on the lock screen" loading="lazy"></div></div>
   </div>
 </section>
 
 <section>
   <div class="wrap split rev">
-    <div>
-      <span class="kicker" data-i="k3">Everywhere you work</span>
-      <h2 data-i="h2c">iPhone and Mac, always in sync.</h2>
-      <p class="sub" data-i="sub3">Add a task on your Mac from the menu bar, check it off on your iPhone. Your account keeps everything in sync.</p>
+    <div class="reveal">
+      <span class="kicker" data-i="k6">Log in one tap</span>
+      <h2 data-i="h2g">Pick what you did. Done.</h2>
+      <p class="sub" data-i="sub6">Choose one or several activities, add a note if you want, or log a whole stretch from one time to another.</p>
       <ul class="ticks">
-        <li data-i="m1">Menu bar app on Mac</li>
-        <li data-i="m2">Light, dark or system theme</li>
-        <li data-i="m3">English, French and Spanish</li>
+        <li data-i="l1">Work, Sleep, Eating, Sport… or your own activities</li>
+        <li data-i="l2">Log 9 am – 11 am in one go</li>
+        <li data-i="l3">Missed a slot? Fill it in until midnight</li>
       </ul>
-      <div class="platforms"><span class="pill">iPhone</span><span class="pill">Mac</span><span class="pill">Widgets</span></div>
     </div>
-    <div class="media"><img src="img/notification.png" alt="Halftik notification on the lock screen" loading="lazy"></div>
+    <div class="media reveal"><div class="shot"><img data-shot="log" alt="Logging a report in Halftik" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker" data-i="k2">Widgets</span>
+      <h2 data-i="h2b">Your day, right on your home screen.</h2>
+      <p class="sub" data-i="sub2">Widgets show a live countdown to your next report, today's activities and the tasks left to do.</p>
+      <ul class="ticks">
+        <li data-i="w1">Live countdown to the next check-in</li>
+        <li data-i="w2">Today's report and your remaining tasks</li>
+        <li data-i="w3">Small, medium and large sizes</li>
+      </ul>
+    </div>
+    <div class="media reveal"><div class="shot"><img data-shot="widgets" alt="Halftik widgets on the iPhone home screen" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section id="mac">
+  <div class="wrap">
+    <div class="mac-head reveal">
+      <div>
+        <span class="kicker" data-i="k3">Also on Mac</span>
+        <h2 data-i="h2c">iPhone and Mac, always in sync.</h2>
+        <p class="sub" data-i="sub3">Halftik lives in your Mac's menu bar. Add a task on your Mac, check it off on your iPhone: your account keeps everything in sync.</p>
+      </div>
+      <div class="platforms"><span class="pill">iPhone</span><span class="pill">Mac</span><span class="pill" data-i="pw">Widgets</span></div>
+    </div>
+    <div class="mac reveal" id="mac-frame">
+      <div class="laptop">
+        <div class="screen"><img data-shot="mac" alt="Halftik on Mac" loading="lazy"><img class="dark" data-shot="mac-dark" alt="" loading="lazy"></div>
+        <div class="base"></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <div class="price">
+    <div class="price reveal">
       <div>
         <span class="kicker" data-i="k4">Pricing</span>
         <h2 data-i="h2d">If you won't pay 1 €, you're not ready to move forward.</h2>
@@ -214,14 +318,17 @@ footer a:first-child{margin-left:0}
       </div>
       <div>
         <div class="amount">0,99 € <small data-i="once">once</small></div>
-        <a class="btn" href="#pricing" data-i="cta3">Coming soon on the App Store</a>
+        <a class="store" href="https://apps.apple.com/app/halftik/id6841385894" aria-label="Download on the App Store">
+          <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span><small data-i="dl">Download on the</small><b>App Store</b></span>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="kicker">FAQ</span>
     <h2 data-i="h2e">Questions</h2>
     <details><summary data-i="q1">Is it a subscription?</summary><p data-i="a1">No. You try it free for 7 days, then pay 0,99 € once. That's it.</p></details>
@@ -234,7 +341,8 @@ footer a:first-child{margin-left:0}
 <footer>
   <div class="wrap">
     <div class="brand"><img src="img/logo.png" alt="">Halftik</div>
-    <div>
+    <div class="links">
+      <a href="https://apps.apple.com/app/halftik/id6841385894">App Store</a>
       <a href="privacy.html" data-i="privacy">Privacy</a>
       <a href="support.html" data-i="support">Support</a>
       <span>© 2026 Halftik</span>
@@ -244,17 +352,22 @@ footer a:first-child{margin-left:0}
 
 <script>
 const T = {
-  fr:{eyebrow:"iPhone · Mac · Widgets",h1:"Sachez exactement où passe votre <em>temps</em>.",lead:"Halftik, c'est une checklist qui se vide toute seule et un point rapide toutes les 30 minutes. Quelques secondes à chaque fois, et vous voyez votre vraie journée — puis vous la reprenez en main.",cta1:"Essayer 7 jours gratuits",cta2:"Voir comment ça marche",note:"Sans carte bancaire. Puis 0,99 € une seule fois — à vie.",k1:"Comment ça marche",h2a:"Simple par nature. Honnête par défaut.",sub1:"Trois idées, rien de plus. Halftik se fait discret et vous garde sur les rails.",f1t:"Une checklist qui se vide toute seule",f1p:"Touchez une tâche pour la cocher. Elle disparaît 30 minutes plus tard : votre liste ne montre que ce qui reste.",f2t:"Un point toutes les 30 minutes",f2p:"Une notification discrète vous demande ce que vous avez fait. Choisissez une activité ou écrivez une ligne — toutes les 20, 30 ou 60 minutes.",f3t:"Votre journée en un coup d'œil",f3p:"Rapports, historique et bilan quotidien montrent où sont vraiment passées vos heures — et si vous progressez.",k2:"Widgets",h2b:"Votre prochain point, directement sur l'écran d'accueil.",sub2:"Les widgets petit et moyen affichent un compte à rebours jusqu'au prochain rapport et les tâches restantes.",w1:"Compte à rebours en direct jusqu'au prochain point",w2:"Vos tâches restantes, toujours visibles",w3:"Widgets d'écran verrouillé sur iPhone",k3:"Partout où vous travaillez",h2c:"iPhone et Mac, toujours synchronisés.",sub3:"Ajoutez une tâche sur Mac depuis la barre des menus, cochez-la sur iPhone. Votre compte synchronise tout.",m1:"App dans la barre des menus sur Mac",m2:"Thème clair, sombre ou système",m3:"Anglais, français et espagnol",k4:"Tarif",h2d:"Si tu n'es pas prêt à payer 1 €, tu n'es pas prêt à avancer.",sub4:"Essayez tout gratuitement pendant 7 jours, sans carte. Puis débloquez Halftik à vie sur iPhone et Mac.",once:"une fois",cta3:"Bientôt sur l'App Store",h2e:"Questions",q1:"C'est un abonnement ?",a1:"Non. Vous l'essayez gratuitement 7 jours, puis vous payez 0,99 € une seule fois. C'est tout.",q2:"Ça marche sur iPhone et Mac ?",a2:"Oui. Un seul achat débloque Halftik sur les deux, et votre compte synchronise vos tâches et rapports.",q3:"Puis-je changer la fréquence des points ?",a3:"Oui : toutes les 20, 30 ou 60 minutes, et vous pouvez couper les rappels dans les Réglages.",q4:"Que deviennent mes données ?",a4:"Vos données servent uniquement à synchroniser vos appareils. Vous pouvez supprimer votre compte et toutes vos données à tout moment depuis les Réglages.",privacy:"Confidentialité",support:"Support"},
-  es:{eyebrow:"iPhone · Mac · Widgets",h1:"Sabe exactamente en qué se va tu <em>tiempo</em>.",lead:"Halftik es una checklist que se vacía sola y un repaso rápido cada 30 minutos. Unos segundos cada vez y ves tu día real — y lo recuperas.",cta1:"Prueba gratis 7 días",cta2:"Cómo funciona",note:"Sin tarjeta. Después 0,99 € una sola vez — para siempre.",k1:"Cómo funciona",h2a:"Simple por diseño. Honesto por defecto.",sub1:"Tres ideas, nada más. Halftik no estorba y te mantiene en marcha.",f1t:"Una checklist que se vacía sola",f1p:"Toca una tarea para marcarla. Desaparece 30 minutos después: tu lista solo muestra lo que queda.",f2t:"Un repaso cada 30 minutos",f2p:"Una notificación discreta te pregunta qué hiciste. Elige una actividad o escribe una línea — cada 20, 30 o 60 minutos.",f3t:"Tu día de un vistazo",f3p:"Informes, historial y resumen diario muestran a dónde fueron realmente tus horas — y si estás mejorando.",k2:"Widgets",h2b:"Tu próximo repaso, en la pantalla de inicio.",sub2:"Los widgets pequeño y mediano muestran una cuenta atrás hasta el próximo informe y las tareas pendientes.",w1:"Cuenta atrás en directo hasta el próximo repaso",w2:"Tus tareas pendientes, siempre visibles",w3:"Widgets de pantalla bloqueada en iPhone",k3:"Donde trabajes",h2c:"iPhone y Mac, siempre sincronizados.",sub3:"Añade una tarea en el Mac desde la barra de menús y márcala en el iPhone. Tu cuenta lo sincroniza todo.",m1:"App en la barra de menús del Mac",m2:"Tema claro, oscuro o del sistema",m3:"Inglés, francés y español",k4:"Precio",h2d:"Si no estás listo para pagar 1 €, no estás listo para avanzar.",sub4:"Pruébalo todo gratis durante 7 días, sin tarjeta. Después desbloquea Halftik para siempre en iPhone y Mac.",once:"una vez",cta3:"Muy pronto en el App Store",h2e:"Preguntas",q1:"¿Es una suscripción?",a1:"No. Lo pruebas gratis 7 días y después pagas 0,99 € una sola vez. Eso es todo.",q2:"¿Funciona en iPhone y Mac?",a2:"Sí. Una sola compra desbloquea Halftik en ambos y tu cuenta sincroniza tus tareas e informes.",q3:"¿Puedo cambiar la frecuencia de los repasos?",a3:"Sí: cada 20, 30 o 60 minutos, y puedes desactivar los recordatorios en Ajustes.",q4:"¿Qué pasa con mis datos?",a4:"Tus datos solo sirven para sincronizar tus dispositivos. Puedes borrar tu cuenta y todos tus datos en cualquier momento desde Ajustes.",privacy:"Privacidad",support:"Soporte"}
+  fr:{get:"Télécharger",eyebrow:"Disponible sur l'App Store · iPhone & Mac",h1:"Sachez exactement où passe votre <em>temps</em>.",lead:"Halftik, c'est une checklist qui se vide toute seule et un point rapide toutes les 30 minutes. Quelques secondes à chaque fois, et vous voyez votre vraie journée — puis vous la reprenez en main.",dl:"Télécharger dans l'",cta2:"Voir comment ça marche",note:"7 jours gratuits, sans carte. Puis 0,99 € une seule fois — à vie.",nt:"Rapport 10:30 – 11:00",nb:"Comment se sont passées ces 30 min ?",now:"maintenant",s1t:"Rapport 9:30 – 10:00",s2t:"Rapport 10:00 – 10:30",k1:"Comment ça marche",h2a:"Simple par nature. Honnête par défaut.",sub1:"Trois idées, rien de plus. Halftik se fait discret et vous garde sur les rails.",f1t:"Une checklist qui se vide toute seule",f1p:"Touchez une tâche pour la cocher. Elle disparaît 30 minutes plus tard : votre liste ne montre que ce qui reste.",f2t:"Un point toutes les 30 minutes",f2p:"Une notification discrète vous demande ce que vous avez fait. Choisissez une activité ou écrivez une ligne — toutes les 20, 30 ou 60 minutes.",f3t:"Votre journée en un coup d'œil",f3p:"Rapports, historique et bilan quotidien montrent où sont vraiment passées vos heures — et si vous progressez.",k5:"Notifications",h2f:"Un petit rappel, pile au bon moment.",sub5:"À la fin de chaque créneau, Halftik vous demande comment ça s'est passé. Touchez la notification, notez en une seconde, et reprenez votre journée.",k6:"Noter en un geste",h2g:"Choisissez ce que vous avez fait. C'est tout.",sub6:"Une ou plusieurs activités, une note si vous voulez, ou toute une plage d'un horaire à un autre.",l1:"Travail, Sommeil, Repas, Sport… ou vos propres activités",l2:"Notez 9 h – 11 h en une seule fois",l3:"Un créneau oublié ? Remplissez-le jusqu'à minuit",k2:"Widgets",h2b:"Votre journée, sur l'écran d'accueil.",sub2:"Les widgets affichent le compte à rebours jusqu'au prochain rapport, les activités du jour et les tâches restantes.",w1:"Compte à rebours en direct jusqu'au prochain point",w2:"Le rapport du jour et vos tâches restantes",w3:"Petit, moyen et grand format",k3:"Aussi sur Mac",h2c:"iPhone et Mac, toujours synchronisés.",sub3:"Halftik vit dans la barre des menus de votre Mac. Ajoutez une tâche sur Mac, cochez-la sur iPhone : votre compte synchronise tout.",pw:"Widgets",k4:"Tarif",h2d:"Si tu n'es pas prêt à payer 1 €, tu n'es pas prêt à avancer.",sub4:"Essayez tout gratuitement pendant 7 jours, sans carte. Puis débloquez Halftik à vie sur iPhone et Mac.",once:"une fois",h2e:"Questions",q1:"C'est un abonnement ?",a1:"Non. Vous l'essayez gratuitement 7 jours, puis vous payez 0,99 € une seule fois. C'est tout.",q2:"Ça marche sur iPhone et Mac ?",a2:"Oui. Un seul achat débloque Halftik sur les deux, et votre compte synchronise vos tâches et rapports.",q3:"Puis-je changer la fréquence des points ?",a3:"Oui : toutes les 20, 30 ou 60 minutes, et vous pouvez couper les rappels dans les Réglages.",q4:"Que deviennent mes données ?",a4:"Vos données servent uniquement à synchroniser vos appareils. Vous pouvez supprimer votre compte et toutes vos données à tout moment depuis les Réglages.",privacy:"Confidentialité",support:"Assistance"},
+  es:{get:"Descargar",eyebrow:"Ya en el App Store · iPhone y Mac",h1:"Sabe exactamente en qué se va tu <em>tiempo</em>.",lead:"Halftik es una checklist que se vacía sola y un repaso rápido cada 30 minutos. Unos segundos cada vez y ves tu día real — y lo recuperas.",dl:"Descárgalo en el",cta2:"Cómo funciona",note:"7 días gratis, sin tarjeta. Después 0,99 € una sola vez — para siempre.",nt:"Informe 10:30 – 11:00",nb:"¿Qué tal los últimos 30 min?",now:"ahora",s1t:"Informe 9:30 – 10:00",s2t:"Informe 10:00 – 10:30",k1:"Cómo funciona",h2a:"Simple por diseño. Honesto por defecto.",sub1:"Tres ideas, nada más. Halftik no estorba y te mantiene en marcha.",f1t:"Una checklist que se vacía sola",f1p:"Toca una tarea para marcarla. Desaparece 30 minutos después: tu lista solo muestra lo que queda.",f2t:"Un repaso cada 30 minutos",f2p:"Una notificación discreta te pregunta qué hiciste. Elige una actividad o escribe una línea — cada 20, 30 o 60 minutos.",f3t:"Tu día de un vistazo",f3p:"Informes, historial y resumen diario muestran a dónde fueron realmente tus horas — y si estás mejorando.",k5:"Notificaciones",h2f:"Un pequeño aviso, justo a tiempo.",sub5:"Al final de cada franja, Halftik te pregunta qué tal fue. Toca la notificación, anótalo en un segundo y sigue con tu día.",k6:"Anota en un toque",h2g:"Elige lo que hiciste. Listo.",sub6:"Una o varias actividades, una nota si quieres, o todo un tramo de una hora a otra.",l1:"Trabajo, Sueño, Comida, Deporte… o tus propias actividades",l2:"Anota de 9 a 11 h de una vez",l3:"¿Se te pasó una franja? Rellénala hasta medianoche",k2:"Widgets",h2b:"Tu día, en la pantalla de inicio.",sub2:"Los widgets muestran la cuenta atrás hasta el próximo informe, las actividades del día y las tareas pendientes.",w1:"Cuenta atrás en directo hasta el próximo repaso",w2:"El informe del día y tus tareas pendientes",w3:"Tamaño pequeño, mediano y grande",k3:"También en Mac",h2c:"iPhone y Mac, siempre sincronizados.",sub3:"Halftik vive en la barra de menús de tu Mac. Añade una tarea en el Mac y márcala en el iPhone: tu cuenta lo sincroniza todo.",pw:"Widgets",k4:"Precio",h2d:"Si no estás listo para pagar 1 €, no estás listo para avanzar.",sub4:"Pruébalo todo gratis durante 7 días, sin tarjeta. Después desbloquea Halftik para siempre en iPhone y Mac.",once:"una vez",h2e:"Preguntas",q1:"¿Es una suscripción?",a1:"No. Lo pruebas gratis 7 días y después pagas 0,99 € una sola vez. Eso es todo.",q2:"¿Funciona en iPhone y Mac?",a2:"Sí. Una sola compra desbloquea Halftik en ambos y tu cuenta sincroniza tus tareas e informes.",q3:"¿Puedo cambiar la frecuencia de los repasos?",a3:"Sí: cada 20, 30 o 60 minutos, y puedes desactivar los recordatorios en Ajustes.",q4:"¿Qué pasa con mis datos?",a4:"Tus datos solo sirven para sincronizar tus dispositivos. Puedes borrar tu cuenta y todos tus datos en cualquier momento desde Ajustes.",privacy:"Privacidad",support:"Soporte"}
 };
 const nodes=[...document.querySelectorAll("[data-i]")];
-const EN={}; nodes.forEach(n=>EN[n.dataset.i]=n.hasAttribute("data-html")?n.innerHTML:n.textContent);
+const EN={}; nodes.forEach(n=>{ if(!(n.dataset.i in EN)) EN[n.dataset.i]=n.hasAttribute("data-html")?n.innerHTML:n.textContent; });
 T.en=EN;
+function setShots(l){
+  const dir = l==="fr" ? "fr" : "en";
+  document.querySelectorAll("[data-shot]").forEach(img=>{ img.src=`img/${dir}/${img.dataset.shot}.jpg`; });
+}
 function setLang(l){
   if(!T[l]) l="en";
   nodes.forEach(n=>{const v=T[l][n.dataset.i]; if(v==null) return; n.hasAttribute("data-html")?n.innerHTML=v:n.textContent=v;});
   document.documentElement.lang=l;
   document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  setShots(l);
   try{localStorage.setItem("lang",l)}catch(e){}
 }
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -268,6 +381,26 @@ document.getElementById("theme").onclick=()=>{
   root.dataset.theme=dark?"light":"dark";
   try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}
 };
+
+/* Scroll animations */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero = document.querySelector(".hero");
+requestAnimationFrame(()=>hero.classList.add("ready"));
+if("IntersectionObserver" in window && !reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.18});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  const st=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); st.unobserve(e.target);} }),{threshold:.4});
+  st.observe(document.getElementById("stack"));
+  const mac=document.getElementById("mac-frame");
+  const mo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && e.intersectionRatio>.6) setTimeout(()=>mac.classList.add("night"),900); }),{threshold:[.6]});
+  mo.observe(mac);
+  /* light parallax on the hero phones */
+  const phones=[...document.querySelectorAll(".hero .phone")];
+  let ticking=false;
+  addEventListener("scroll",()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ const y=scrollY; phones.forEach(p=>p.style.setProperty("--py",(y*parseFloat(p.dataset.speed)).toFixed(1)+"px")); ticking=false; }); },{passive:true});
+} else {
+  document.querySelectorAll(".reveal,#stack").forEach(el=>el.classList.add("in"));
+}
 </script>
 </body>
 </html>
